@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="top-bar">
+    <button id="theme-toggle" aria-label="Toggle dark/light mode">🌙</button>
+  </div>
+  <main class="dashboard">
+
+    <!-- Greeting Widget -->
+    <section class="widget" id="widget-greeting">
+      <p id="greeting-time">00:00</p>
+      <p id="greeting-date">Monday, January 1 2025</p>
+      <h2 id="greeting-msg">Good Morning</h2>
+    </section>
+
+    <!-- Focus Timer Widget -->
+    <section class="widget" id="widget-timer">
+      <h2>Focus Timer</h2>
+      <div id="timer-display">25:00</div>
+      <div class="timer-controls">
+        <button id="timer-start">Start</button>
+        <button id="timer-stop">Stop</button>
+        <button id="timer-reset">Reset</button>
+      </div>
+      <div class="timer-config">
+        <label for="timer-duration">Duration (min):</label>
+        <input id="timer-duration" type="number" min="1" max="120" value="25" />
+        <button id="timer-set">Set</button>
+      </div>
+    </section>
+
+    <!-- Quick Links Widget -->
+    <section class="widget" id="widget-links">
+      <h2>Quick Links</h2>
+      <form id="links-form">
+        <input id="link-label" type="text" placeholder="Link Name" autocomplete="off" />
+        <input id="link-url" type="url" placeholder="URL" autocomplete="off" />
+        <button type="submit">Add Link</button>
+      </form>
+      <div id="links-container"></div>
+    </section>
+
+    <!-- To-Do List Widget -->
+    <section class="widget" id="widget-todo">
+      <h2>To-Do List</h2>
+      <form id="todo-form">
+        <input id="todo-input" type="text" placeholder="Add a task..." autocomplete="off" />
+        <input id="todo-time" type="time" />
+        <button type="submit">Add</button>
+      </form>
+      <div class="todo-columns">
+        <div class="todo-column" id="col-morning">
+          <h3 class="col-header">Morning</h3>
+          <ul class="col-list"></ul>
+        </div>
+        <div class="todo-column" id="col-afternoon">
+          <h3 class="col-header">Afternoon</h3>
+          <ul class="col-list"></ul>
+        </div>
+        <div class="todo-column" id="col-evening">
+          <h3 class="col-header">Evening / Night</h3>
+          <ul class="col-list"></ul>
+        </div>
+      </div>
+      <div id="todo-unscheduled">
+        <h3 class="col-header">Unscheduled</h3>
+        <ul class="col-list"></ul>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
